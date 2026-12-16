@@ -1,0 +1,33 @@
+# Kubernetes API group and version for Ingress.
+apiVersion: networking.k8s.io/v1
+
+# We are creating an Ingress resource.
+kind: Ingress
+
+metadata:
+  # Name of the Ingress.
+  name: wil-playground
+
+spec:
+  # Use Traefik, the default ingress controller in K3s.
+  ingressClassName: traefik
+
+  # Define the routing rules.
+  rules:
+    # The hostname used by the browser or curl.
+    - host: localhost
+
+      http:
+        paths:
+          # Match requests to the root path and its subpaths.
+          - path: /
+            pathType: Prefix
+
+            # Forward matching requests to the application Service.
+            backend:
+              service:
+                name: wil-playground
+
+                # This is the Service port, not the container port.
+                port:
+                  number: 8888

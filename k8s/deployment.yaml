@@ -1,0 +1,69 @@
+# The Kubernetes API group and version used for Deployments.
+apiVersion: apps/v1
+
+# The type of Kubernetes resource we are creating.
+kind: Deployment
+
+# Metadata identifies this resource.
+metadata:
+  # Name of the Deployment.
+  name: wil-playground
+
+# Specification describes the desired state of the Deployment.
+spec:
+  # Run one copy of the application.
+  replicas: 1
+
+  # Selector tells the Deployment which pods it manages.
+  selector:
+    matchLabels:
+      app: wil-playground
+
+  # Template describes the pods that the Deployment will create.
+  template:
+    metadata:
+      # These labels must match the selector above.
+      labels:
+        app: wil-playground
+
+    spec:
+      # Containers are the applications running inside the pod.
+      containers:
+        - name: playground
+
+          # Public Docker Hub image.
+          # Change v1 to v2 in Gitlab during your defense.
+          image: wil42/playground:v1
+
+          # Always check the registry when starting the container.
+          imagePullPolicy: Always
+
+          # The application listens on port 8888.
+          ports:
+            - name: http
+              containerPort: 8888
+              protocol: TCP
+
+          # Check whether the application can respond to HTTP requests.
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+
+            # Wait a few seconds before the first check.
+            initialDelaySeconds: 5
+
+            # Repeat the check every five seconds.
+            periodSeconds: 5
+
+          # Restart the container if the application stops responding.
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+
+            # Give the application time to start.
+            initialDelaySeconds: 15
+
+            # Check its health every ten seconds.
+            periodSeconds: 10

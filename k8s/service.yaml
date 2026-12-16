@@ -1,0 +1,29 @@
+# Kubernetes API group and version for Services.
+apiVersion: v1
+
+# We are creating a Service.
+kind: Service
+
+metadata:
+  # Name of the Service.
+  name: wil-playground
+
+spec:
+  # Select the pods with this label.
+  # This must match the label in deployment.yaml.
+  selector:
+    app: wil-playground
+
+  # ClusterIP exposes the Service inside the Kubernetes cluster.
+  type: ClusterIP
+
+  ports:
+    # Port exposed by the Service.
+    - name: http
+      port: 8888
+
+      # Port on which the application container listens.
+      targetPort: 8888
+
+      # Use TCP for HTTP traffic.
+      protocol: TCP
